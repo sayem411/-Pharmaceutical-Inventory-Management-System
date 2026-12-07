@@ -423,7 +423,6 @@ void checkout() {
     printf("ID\tName\t\tPrice\tQty\tTotal\n");
     printf("----------------------------------------------\n");
 
-    // Summary dekhano ebong total hishab kora (ekhane stock komano hobe na)
     for (int i = 0; i < cartCount; i++) {
         for (int j = 0; j < medicineCount; j++) {
             if (medicines[j].id == cart[i].id) {
