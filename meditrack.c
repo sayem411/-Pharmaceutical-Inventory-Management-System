@@ -254,7 +254,7 @@ void updateMedicine() {
             printf("Enter new Name: ");
             clearInputBuffer();
             fgets(medicines[i].name, sizeof(medicines[i].name), stdin);
-            size_t len = strlen(medicines[i].name);
+            int len = strlen(medicines[i].name);
             if (len > 0 && medicines[i].name[len - 1] == '\n') {
                 medicines[i].name[len - 1] = '\0';
             }
