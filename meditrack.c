@@ -174,7 +174,7 @@ void addMedicine() {
     printf("Enter Medicine Name: ");
     clearInputBuffer();
     fgets(m.name, sizeof(m.name), stdin);
-    size_t len = strlen(m.name);
+    int len = strlen(m.name);
     if (len > 0 && m.name[len - 1] == '\n') {
         m.name[len - 1] = '\0';
     }
