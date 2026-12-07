@@ -352,34 +352,25 @@ void viewSales() {
     }
 
     char line[256];
+    float amount, totalPaid = 0;
+    int hasRecords = 0;
+
     printf("\n--- Sales History ---\n\n");
 
-    int fileEmpty = 1;
-    float totalPaid = 0.0;
-
     while (fgets(line, sizeof(line), file)) {
-        fileEmpty = 0;
+        printf("%s", line);
+        hasRecords = 1;
 
-        int len = strlen(line);
-        if (len > 0 && line[len - 1] == '\n') {
-            line[len - 1] = '\0';
-        }
-
-        printf("%s\n", line);
-
-        if (strstr(line, "Total Paid:") != NULL) {
-            sscanf(line, "Total Paid: %f", &totalPaid);
+        if (sscanf(line, "Total Paid: %f", &amount) == 1) {
+            totalPaid += amount;
         }
     }
-
-    if (fileEmpty) {
-        printf("Sales file is empty!\n");
-    }
-
     fclose(file);
 
-    if (!fileEmpty) {
-        printf("\nTotal Paid: %.2f\n", totalPaid);
+    if (!hasRecords) {
+        printf("Sales file is empty!\n");
+    } else {
+        printf("\nGrand Total: %.2f\n", totalPaid);
     }
 
     printf("\n--- End of Sales History ---\n");
