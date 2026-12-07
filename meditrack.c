@@ -63,7 +63,7 @@ void searchMedicine() {
     }
 
     int choice;
-    printf("\n--- Search Medicine ---\n");
+    printf("\n---Search Medicine---\n");
     printf("1. Search by ID\n");
     printf("2. Search by Name\n");
     printf("Enter choice: ");
