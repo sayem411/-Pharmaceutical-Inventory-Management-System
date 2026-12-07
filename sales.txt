@@ -1,4 +1,0 @@
-New Purchase:
-1	napa	50.00	10	500.00
-Total Paid: 525.00
-
