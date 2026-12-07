@@ -360,7 +360,7 @@ void viewSales() {
     while (fgets(line, sizeof(line), file)) {
         fileEmpty = 0;
 
-        size_t len = strlen(line);
+        int len = strlen(line);
         if (len > 0 && line[len - 1] == '\n') {
             line[len - 1] = '\0';
         }
