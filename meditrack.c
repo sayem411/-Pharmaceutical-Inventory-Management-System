@@ -423,6 +423,7 @@ void checkout() {
     printf("ID\tName\t\tPrice\tQty\tTotal\n");
     printf("----------------------------------------------\n");
 
+    // Summary dekhano ebong total hishab kora (ekhane stock komano hobe na)
     for (int i = 0; i < cartCount; i++) {
         for (int j = 0; j < medicineCount; j++) {
             if (medicines[j].id == cart[i].id) {
@@ -434,8 +435,6 @@ void checkout() {
                        medicines[j].price,
                        cart[i].quantity,
                        cost);
-
-                medicines[j].quantity -= cart[i].quantity;
             }
         }
     }
@@ -449,16 +448,16 @@ void checkout() {
     printf("Tax (5%%): %.2f\n", tax);
     printf("Total Payable: %.2f\n", finalAmount);
 
-    float payment;
-    printf("Enter payment amount: ");
-    scanf("%f", &payment);
+    float paid = processPayment(finalAmount);
+    (void)paid;
 
-    if (payment < finalAmount) {
-        printf("Insufficient payment! Transaction cancelled.\n");
-        return;
+    for (int i = 0; i < cartCount; i++) {
+        for (int j = 0; j < medicineCount; j++) {
+            if (medicines[j].id == cart[i].id) {
+                medicines[j].quantity -= cart[i].quantity;
+            }
+        }
     }
-
-    printf("Payment successful! Change: %.2f\n", payment - finalAmount);
 
     FILE *salesFile = fopen("sales.txt", "a");
     if (salesFile != NULL) {
