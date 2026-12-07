@@ -413,7 +413,7 @@ void checkout() {
        }
    }
 
-   float taxRate = 0.05; // 5% tax
+   float taxRate = 0.05; 
    float tax = total * taxRate;
    float finalAmount = total + tax;
 
