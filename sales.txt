@@ -1,4 +1,8 @@
 New Purchase:
-1	Napa Extra	30.00	80	2400.00
-Total Paid: 2520.00
+1	Metril	20.00	80	1600.00
+Total Paid: 1680.00
+
+New Purchase:
+4	Rosuva	210.00	20	4200.00
+Total Paid: 4410.00
 
